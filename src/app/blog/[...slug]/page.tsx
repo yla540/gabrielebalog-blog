@@ -1,5 +1,5 @@
 import { getAllPosts, getPostBySlug } from '@/lib/posts'
-import { MDXRemote } from 'next-mdx-remote/rsc'
+// import { MDXRemote } from 'next-mdx-remote/rsc'
 import { format } from 'date-fns'
 import { it } from 'date-fns/locale'
 import { notFound } from 'next/navigation'
@@ -78,7 +78,7 @@ export default function BlogPost({ params }: { params: { slug: string[] } }) {
           </div>
 
           <div className="prose prose-lg max-w-none">
-            <MDXRemote source={post.content} />
+            <div dangerouslySetInnerHTML={{ __html: post.content.replace(/\n/g, '<br />') }} />
           </div>
 
           {post.tags.length > 0 && (
