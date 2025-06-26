@@ -1,0 +1,30 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://gabrielebalog.com/sitemap.xml
+
+# Block WordPress specific paths
+Disallow: /wp-admin/
+Disallow: /wp-content/
+Disallow: /wp-includes/
+Disallow: /xmlrpc.php
+Disallow: /wp-login.php
+
+# Block search and admin
+Disallow: /search
+Disallow: /?s=
+Disallow: /admin/
+Disallow: /dashboard/
+
+# Allow important pages
+Allow: /blog/
+Allow: /osservatorio/
+Allow: /metodologie/
+Allow: /applicazioni/
+Allow: /toolkit/
+Allow: /movimento/
+Allow: /about/
+
+# Host
+Host: https://gabrielebalog.com

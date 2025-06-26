@@ -1,0 +1,55 @@
+{
+  "name": "gabrielebalog-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blog professionale su educazione digitale e brain rot",
+  "author": "Gabriele Balog <gabriele@gabrielebalog.com>",
+  "homepage": "https://gabrielebalog.com",
+  "scripts": {
+    "dev": "next dev --turbo",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint --fix",
+    "export": "next build && next export",
+    "migrate:wp": "node scripts/wordpress-migrator.js",
+    "deploy:staging": "vercel",
+    "deploy:production": "vercel --prod",
+    "sitemap": "node scripts/generate-sitemap.js",
+    "analyze": "cross-env ANALYZE=true next build"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "next": "14.0.4",
+    "typescript": "5.3.3",
+    "gray-matter": "4.0.3",
+    "reading-time": "1.5.0",
+    "date-fns": "2.30.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.10.5",
+    "@types/react": "18.2.45",
+    "@types/react-dom": "18.2.18",
+    "tailwindcss": "3.4.0",
+    "@tailwindcss/typography": "0.5.10",
+    "postcss": "8.4.32",
+    "autoprefixer": "10.4.16",
+    "eslint": "8.56.0",
+    "eslint-config-next": "14.0.4",
+    "cross-env": "7.0.3",
+    "@next/bundle-analyzer": "14.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "blog",
+    "education",
+    "brain-rot",
+    "digital-education",
+    "next.js",
+    "typescript",
+    "gabriele-balog"
+  ]
+}
