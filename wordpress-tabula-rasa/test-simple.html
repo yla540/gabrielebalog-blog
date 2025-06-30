@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test Semplice Sistema AI</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f7;
+        }
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: 500;
+        }
+        .test-button:hover {
+            background: #0056CC;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .test-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        /* CSS per Pannello Personalità TARS-Style */
+        .personality-control-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: none !important; /* FORZATO NASCOSTO di default */
+        }
+        
+        .personality-control-overlay.visible {
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: block !important; /* FORZATO VISIBILE quando attiva */
+        }
+        
+        .personality-control-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a1a1a;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .personality-header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+        
+        .personality-trait {
+            margin: 15px 0;
+        }
+        
+        .trait-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #00ff88;
+            font-weight: bold;
+        }
+        
+        .trait-slider {
+            width: 100%;
+            margin: 10px 0;
+            accent-color: #00ff88;
+        }
+        
+        .trait-value {
+            color: #00ff88;
+            float: right;
+        }
+        
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .preset-btn {
+            background: #333;
+            color: #00ff88;
+            border: 1px solid #00ff88;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .preset-btn:hover {
+            background: #00ff88;
+            color: #1a1a1a;
+        }
+        
+        .close-panel {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #00ff88;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Sistema AI Educativo</h1>
+    <p>Versione Semplificata per Debug</p>
+
+    <!-- Test 1: Caricamento Script -->
+    <div class="test-card">
+        <h2>🔧 Test 1: Caricamento Script</h2>
+        <button class="test-button" onclick="testScriptLoading()">Verifica Caricamento</button>
+        <div id="loading-status"></div>
+    </div>
+
+    <!-- Test 2: Cosmo Enhanced -->
+    <div class="test-card">
+        <h2>🌌 Test 2: Cosmo Enhanced</h2>
+        <input type="text" class="test-input" id="cosmic-word" placeholder="Scrivi una parola (es: fuoco, piante, acqua)">
+        <button class="test-button" onclick="testCosmo()">🔥 Scopri Connessioni</button>
+        <div id="cosmo-result"></div>
+    </div>
+
+    <!-- Test 3: Personalità AI -->
+    <div class="test-card">
+        <h2>🎛️ Test 3: Controlli Personalità</h2>
+        <button class="test-button" onclick="testPersonality()">Test Personalità</button>
+        <button class="test-button" onclick="openPersonalityPanel()">Apri Pannello (Ctrl+P)</button>
+        <div id="personality-result"></div>
+    </div>
+
+    <!-- Test 4: Analisi Linguistica -->
+    <div class="test-card">
+        <h2>🧠 Test 4: Analisi Linguistica Semplice</h2>
+        <input type="text" class="test-input" id="linguistic-text" placeholder="Tipo, cioè, quella roba di scienze è difficile, no?">
+        <button class="test-button" onclick="testLinguistic()">🔍 Analizza</button>
+        <div id="linguistic-result"></div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="./js/cosmo-enhanced-responses.js"></script>
+    <script src="./js/ai-personality-controls.js"></script>
+
+    <script>
+        // Test semplificato senza dipendenze complesse
+        function testScriptLoading() {
+            const status = document.getElementById('loading-status');
+            let result = '<div class="result">';
+            
+            // Test Cosmo Enhanced
+            if (typeof window.cosmoEnhancedResponses !== 'undefined') {
+                result += '✅ Cosmo Enhanced Responses: CARICATO<br>';
+            } else {
+                result += '❌ Cosmo Enhanced Responses: NON CARICATO<br>';
+            }
+            
+            // Test Personality Controls
+            if (typeof window.aiPersonalityControls !== 'undefined') {
+                result += '✅ AI Personality Controls: CARICATO<br>';
+            } else {
+                result += '❌ AI Personality Controls: NON CARICATO<br>';
+            }
+            
+            result += '</div>';
+            status.innerHTML = result;
+        }
+
+        function testCosmo() {
+            const word = document.getElementById('cosmic-word').value;
+            const result = document.getElementById('cosmo-result');
+            
+            if (!word.trim()) {
+                result.innerHTML = '<div class="status error">❌ Inserisci una parola!</div>';
+                return;
+            }
+            
+            if (window.cosmoEnhancedResponses) {
+                try {
+                    const response = window.cosmoEnhancedResponses.getCosmicResponse(word, 'test');
+                    result.innerHTML = `<div class="result"><strong>🌌 Connessione Cosmica:</strong><br>${response}</div>`;
+                } catch (error) {
+                    result.innerHTML = `<div class="status error">❌ Errore: ${error.message}</div>`;
+                }
+            } else {
+                result.innerHTML = '<div class="status error">❌ Cosmo Enhanced non disponibile</div>';
+            }
+        }
+
+        function testPersonality() {
+            const result = document.getElementById('personality-result');
+            
+            if (window.aiPersonalityControls) {
+                result.innerHTML = '<div class="status success">✅ Sistema Personalità Attivo! Prova Ctrl+P per aprire pannello.</div>';
+            } else {
+                result.innerHTML = '<div class="status error">❌ Sistema Personalità non disponibile</div>';
+            }
+        }
+
+        function openPersonalityPanel() {
+            // Creiamo il pannello personalità direttamente
+            createPersonalityPanel();
+        }
+        
+        function createPersonalityPanel() {
+            // Rimuovi pannello esistente se presente
+            const existing = document.getElementById('personality-overlay');
+            if (existing) existing.remove();
+            
+            // Crea il pannello HTML
+            const overlay = document.createElement('div');
+            overlay.id = 'personality-overlay';
+            overlay.className = 'personality-control-overlay';
+            
+            overlay.innerHTML = `
+                <div class="personality-control-panel">
+                    <button class="close-panel" onclick="closePersonalityPanel()">✕</button>
+                    
+                    <div class="personality-header">
+                        <h2>🤖 TARS-Style AI Controls</h2>
+                        <p>Tactical Adaptive Reasoning and Educational Support</p>
+                    </div>
+                    
+                    <div class="personality-section">
+                        <h3>🎛️ Core Personality Traits (0-100)</h3>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">😄 Humor <span class="trait-value" id="humor-value">75</span></label>
+                            <input type="range" class="trait-slider" min="0" max="100" value="75" id="humor-slider" onchange="updateTrait('humor', this.value)">
+                        </div>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">💯 Honesty <span class="trait-value" id="honesty-value">90</span></label>
+                            <input type="range" class="trait-slider" min="0" max="100" value="90" id="honesty-slider" onchange="updateTrait('honesty', this.value)">
+                        </div>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">⚡ Enthusiasm <span class="trait-value" id="enthusiasm-value">80</span></label>
+                            <input type="range" class="trait-slider" min="0" max="100" value="80" id="enthusiasm-slider" onchange="updateTrait('enthusiasm', this.value)">
+                        </div>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">🔬 Curiosity <span class="trait-value" id="curiosity-value">95</span></label>
+                            <input type="range" class="trait-slider" min="0" max="100" value="95" id="curiosity-slider" onchange="updateTrait('curiosity', this.value)">
+                        </div>
+                    </div>
+                    
+                    <div class="personality-section">
+                        <h3>🧠 Linguistic Adaptation (REVOLUTIONARY)</h3>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">📚 Vocabulary Level (3-15 anni) <span class="trait-value" id="vocab-value">10</span></label>
+                            <input type="range" class="trait-slider" min="3" max="15" value="10" id="vocab-slider" onchange="updateTrait('vocab', this.value)">
+                        </div>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">📏 Sentence Length (3-12 parole) <span class="trait-value" id="sentence-value">6</span></label>
+                            <input type="range" class="trait-slider" min="3" max="12" value="6" id="sentence-slider" onchange="updateTrait('sentence', this.value)">
+                        </div>
+                        
+                        <div class="personality-trait">
+                            <label class="trait-label">🏗️ Concept Scaffolding (0-100%) <span class="trait-value" id="scaffolding-value">50</span></label>
+                            <input type="range" class="trait-slider" min="0" max="100" value="50" id="scaffolding-slider" onchange="updateTrait('scaffolding', this.value)">
+                        </div>
+                    </div>
+                    
+                    <div class="personality-section">
+                        <h3>🎯 Quick Presets</h3>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" onclick="applyPreset('tars')">🤖 TARS</button>
+                            <button class="preset-btn" onclick="applyPreset('teacher')">👨‍🏫 Teacher</button>
+                            <button class="preset-btn" onclick="applyPreset('friend')">😊 Friend</button>
+                            <button class="preset-btn" onclick="applyPreset('child_5')">👶 5 anni</button>
+                            <button class="preset-btn" onclick="applyPreset('child_10')">👦 10 anni</button>
+                            <button class="preset-btn" onclick="applyPreset('recovery')">🎯 Recupero</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            // Mostra il pannello
+            setTimeout(() => {
+                overlay.style.display = 'block';
+                overlay.classList.add('visible');
+            }, 100);
+        }
+        
+        function closePersonalityPanel() {
+            const overlay = document.getElementById('personality-overlay');
+            if (overlay) {
+                overlay.classList.remove('visible');
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    overlay.remove();
+                }, 300);
+            }
+        }
+        
+        function updateTrait(trait, value) {
+            document.getElementById(trait + '-value').textContent = value;
+            console.log(`🎛️ ${trait} aggiornato a: ${value}`);
+        }
+        
+        function applyPreset(preset) {
+            const presets = {
+                tars: { humor: 75, honesty: 90, enthusiasm: 60, curiosity: 85, vocab: 12, sentence: 8, scaffolding: 30 },
+                teacher: { humor: 40, honesty: 95, enthusiasm: 70, curiosity: 90, vocab: 10, sentence: 6, scaffolding: 60 },
+                friend: { humor: 90, honesty: 70, enthusiasm: 95, curiosity: 80, vocab: 8, sentence: 5, scaffolding: 40 },
+                child_5: { humor: 80, honesty: 60, enthusiasm: 90, curiosity: 95, vocab: 5, sentence: 3, scaffolding: 90 },
+                child_10: { humor: 75, honesty: 70, enthusiasm: 85, curiosity: 90, vocab: 10, sentence: 6, scaffolding: 50 },
+                recovery: { humor: 60, honesty: 80, enthusiasm: 75, curiosity: 85, vocab: 7, sentence: 4, scaffolding: 80 }
+            };
+            
+            const config = presets[preset];
+            if (config) {
+                Object.keys(config).forEach(trait => {
+                    const slider = document.getElementById(trait + '-slider');
+                    const value = document.getElementById(trait + '-value');
+                    if (slider && value) {
+                        slider.value = config[trait];
+                        value.textContent = config[trait];
+                    }
+                });
+                console.log(`🎯 Preset "${preset}" applicato!`);
+            }
+        }
+        
+        // Aggiungi Ctrl+P per aprire pannello
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                openPersonalityPanel();
+            }
+        });
+
+        function testLinguistic() {
+            const text = document.getElementById('linguistic-text').value;
+            const result = document.getElementById('linguistic-result');
+            
+            if (!text.trim()) {
+                result.innerHTML = '<div class="status error">❌ Inserisci del testo!</div>';
+                return;
+            }
+            
+            // Analisi linguistica semplificata
+            const words = text.split(/\s+/);
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim());
+            const avgWordLength = words.reduce((sum, word) => sum + word.length, 0) / words.length;
+            const hasFillers = /\b(tipo|cioè|diciamo|boh)\b/gi.test(text);
+            
+            let vocabularyLevel;
+            if (avgWordLength < 4) vocabularyLevel = '5-6 anni';
+            else if (avgWordLength < 5.5) vocabularyLevel = '7-8 anni';
+            else if (avgWordLength < 7) vocabularyLevel = '10-12 anni';
+            else vocabularyLevel = '12+ anni';
+            
+            result.innerHTML = `
+                <div class="result">
+                    <strong>📊 Analisi Completata:</strong><br>
+                    📚 Livello Vocabolario Stimato: ${vocabularyLevel}<br>
+                    📏 Numero Parole: ${words.length}<br>
+                    📝 Numero Frasi: ${sentences.length}<br>
+                    📐 Lunghezza Media Parole: ${avgWordLength.toFixed(1)} caratteri<br>
+                    ⚠️ Riempitivi Rilevati: ${hasFillers ? 'Sì (tipo, cioè, diciamo...)' : 'No'}<br>
+                    🎯 Suggerimento: ${hasFillers ? 'Prova a ridurre i riempitivi per comunicazione più chiara' : 'Comunicazione chiara!'}
+                </div>
+            `;
+        }
+
+        // Auto-test al caricamento
+        window.addEventListener('load', function() {
+            // Rimuovi eventuali pannelli preesistenti
+            const existingPanels = document.querySelectorAll('.personality-control-overlay, #personality-overlay');
+            existingPanels.forEach(panel => panel.remove());
+            
+            setTimeout(testScriptLoading, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+version: '3.8'
+
+# Docker Compose for Gabriele Balog WordPress
+# Production-ready containerized deployment
+
+services:
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: gabrielebalog-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: gabrielebalog_wp
+      MYSQL_USER: gabrielebalog_user
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: '1'
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql-config:/etc/mysql/conf.d
+    networks:
+      - gabrielebalog-network
+    command: '--default-authentication-plugin=mysql_native_password'
+    
+  # WordPress Application
+  wordpress:
+    depends_on:
+      - db
+    image: wordpress:6.4-php8.2-apache
+    container_name: gabrielebalog-wordpress
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: gabrielebalog_user
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: gabrielebalog_wp
+      WORDPRESS_TABLE_PREFIX: gblog_
+      # WordPress Security
+      WORDPRESS_CONFIG_EXTRA: |
+        /* Security hardening */
+        define('DISALLOW_FILE_EDIT', true);
+        define('FORCE_SSL_ADMIN', true);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        
+        /* Educational platform settings */
+        define('GABRIELEBALOG_PLATFORM', true);
+        define('ANTI_BRAIN_ROT_MODE', true);
+        define('AI_TUTORS_ENABLED', true);
+        
+        /* Performance optimization */
+        define('WP_CACHE', true);
+        define('COMPRESS_CSS', true);
+        define('COMPRESS_SCRIPTS', true);
+        
+        /* Memory limits */
+        ini_set('memory_limit', '256M');
+        ini_set('upload_max_filesize', '64M');
+        ini_set('post_max_size', '64M');
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./gabrielebalog-education:/var/www/html/wp-content/themes/gabrielebalog-education
+      - ./uploads:/var/www/html/wp-content/uploads
+      - ./plugins:/var/www/html/wp-content/plugins
+      - ./apache-config:/etc/apache2/sites-available
+      - ./ssl-certs:/etc/ssl/certs
+    networks:
+      - gabrielebalog-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gabrielebalog.rule=Host(`gabrielebalog.com`)"
+      - "traefik.http.routers.gabrielebalog.tls=true"
+      - "traefik.http.routers.gabrielebalog.tls.certresolver=letsencrypt"
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: gabrielebalog-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - gabrielebalog-network
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+
+  # Nginx Reverse Proxy (Optional)
+  nginx:
+    image: nginx:alpine
+    container_name: gabrielebalog-nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./nginx-config:/etc/nginx/conf.d
+      - ./ssl-certs:/etc/ssl/certs
+      - wordpress_data:/var/www/html:ro
+    depends_on:
+      - wordpress
+    networks:
+      - gabrielebalog-network
+
+  # Educational Games API
+  educational-api:
+    build:
+      context: ./educational-api
+      dockerfile: Dockerfile
+    container_name: gabrielebalog-educational-api
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      NODE_ENV: production
+      DB_HOST: db
+      DB_NAME: gabrielebalog_wp
+      DB_USER: gabrielebalog_user
+      DB_PASSWORD: ${DB_PASSWORD}
+      REDIS_URL: redis://redis:6379
+      AI_TUTOR_MODE: enabled
+      ANTI_BRAIN_ROT_PROTOCOLS: enabled
+    volumes:
+      - ./educational-api/logs:/app/logs
+    networks:
+      - gabrielebalog-network
+    depends_on:
+      - db
+      - redis
+
+  # Backup Service
+  backup:
+    image: alpine:latest
+    container_name: gabrielebalog-backup
+    restart: unless-stopped
+    volumes:
+      - wordpress_data:/backup/wordpress:ro
+      - db_data:/backup/database:ro
+      - ./backups:/backup/storage
+      - ./backup-scripts:/scripts
+    environment:
+      BACKUP_FREQUENCY: daily
+      BACKUP_RETENTION_DAYS: 30
+      CLOUD_PROVIDER: ${BACKUP_CLOUD_PROVIDER}
+      CLOUD_CREDENTIALS: ${BACKUP_CLOUD_CREDENTIALS}
+    networks:
+      - gabrielebalog-network
+    command: /scripts/backup-cron.sh
+
+  # Monitoring
+  monitoring:
+    image: prom/prometheus:latest
+    container_name: gabrielebalog-monitoring
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - gabrielebalog-network
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+
+volumes:
+  db_data:
+    driver: local
+  wordpress_data:
+    driver: local
+  redis_data:
+    driver: local
+  prometheus_data:
+    driver: local
+
+networks:
+  gabrielebalog-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

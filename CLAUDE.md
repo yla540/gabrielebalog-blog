@@ -60,3 +60,47 @@ docs/                # Project documentation
 - Add MDX support for blog posts
 - Create blog listing and individual post pages
 - Add content management for posts
+
+## Development Protocols
+
+### Continue Development Protocol
+
+⚠️ **CRITICAL**: Always READ tracking files before editing them
+
+Please start by reading these tracking files in order:
+1. **READ** PROJECT_STATUS.md - To understand current state
+2. **READ** SESSION_NOTES.md - For today's priorities and blockers  
+3. **READ** CHANGELOG.md - To see recent changes and TODO items
+
+**NEVER edit tracking files without reading them first** - This ensures continuity and prevents information loss.
+
+After reading, briefly summarize:
+- Current feature status
+- Today's priorities
+- Any blockers noted
+
+Then run the startup commands from SESSION_NOTES.md and continue with the listed priorities.
+
+### End of Session Update Protocol
+
+⚠️ **MANDATORY**: Always READ tracking files before editing them
+
+Before closing, please update the tracking files:
+
+1. **READ FIRST, then edit** *CHANGELOG.md* - Add all changes made today with:
+   - What was implemented
+   - What was fixed
+   - TODO items for next session
+   - Any new issues discovered
+
+2. **READ FIRST, then edit** *PROJECT_STATUS.md* - Update:
+   - Feature status (✅/🚧/❌)
+   - Database migration status
+   - Service status
+
+3. **READ FIRST, then edit** *SESSION_NOTES.md* - Update:
+   - Next session priorities
+   - Any blockers or issues
+   - Specific commands needed next time
+
+**CRITICAL RULE**: Read the current content of each file before making any edits to maintain continuity and prevent information loss.

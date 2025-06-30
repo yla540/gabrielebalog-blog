@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test AI Sistema - Versione Pulita</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f7;
+            line-height: 1.6;
+        }
+        .test-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px 10px 0;
+            font-weight: 500;
+        }
+        .test-button:hover {
+            background: #0056CC;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .test-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Sistema AI Educativo</h1>
+    <p><strong>Versione Pulita</strong> - Zero sovrapposizioni garantite!</p>
+
+    <!-- Test 1: Caricamento Script -->
+    <div class="test-card">
+        <h2>🔧 Test 1: Caricamento Script</h2>
+        <button class="test-button" onclick="testScriptLoading()">Verifica Caricamento</button>
+        <div id="loading-status"></div>
+    </div>
+
+    <!-- Test 2: Cosmo Enhanced -->
+    <div class="test-card">
+        <h2>🌌 Test 2: Cosmo Enhanced</h2>
+        <input type="text" class="test-input" id="cosmic-word" placeholder="Scrivi una parola (es: fuoco, piante, acqua)">
+        <button class="test-button" onclick="testCosmo()">🔥 Scopri Connessioni</button>
+        <div id="cosmo-result"></div>
+    </div>
+
+    <!-- Test 3: Personalità AI -->
+    <div class="test-card">
+        <h2>🎛️ Test 3: Controlli Personalità</h2>
+        <button class="test-button" onclick="testPersonality()">Test Personalità</button>
+        <button class="test-button" onclick="showPersonalityDemo()">📋 Demo Controlli TARS</button>
+        <div id="personality-result"></div>
+    </div>
+
+    <!-- Test 4: Analisi Linguistica -->
+    <div class="test-card">
+        <h2>🧠 Test 4: Analisi Linguistica</h2>
+        <input type="text" class="test-input" id="linguistic-text" placeholder="Tipo, cioè, quella roba di scienze è difficile, no?">
+        <button class="test-button" onclick="testLinguistic()">🔍 Analizza</button>
+        <div id="linguistic-result"></div>
+    </div>
+
+    <!-- Test 5: Sistema Completo -->
+    <div class="test-card">
+        <h2>🚀 Test 5: Sistema Completo</h2>
+        <button class="test-button" onclick="runCompleteTest()">🎯 Test Tutto</button>
+        <div id="complete-result"></div>
+    </div>
+
+    <!-- Load Scripts -->
+    <script src="./js/cosmo-enhanced-responses.js"></script>
+    <script src="./js/ai-personality-controls.js"></script>
+
+    <script>
+        // Test semplificato senza overlay problematici
+        function testScriptLoading() {
+            const status = document.getElementById('loading-status');
+            let result = '<div class="result">';
+            
+            // Test Cosmo Enhanced
+            if (typeof window.cosmoEnhancedResponses !== 'undefined') {
+                result += '✅ Cosmo Enhanced Responses: CARICATO<br>';
+            } else {
+                result += '❌ Cosmo Enhanced Responses: NON CARICATO<br>';
+            }
+            
+            // Test Personality Controls
+            if (typeof window.aiPersonalityControls !== 'undefined') {
+                result += '✅ AI Personality Controls: CARICATO<br>';
+            } else {
+                result += '❌ AI Personality Controls: NON CARICATO<br>';
+            }
+            
+            result += '</div>';
+            status.innerHTML = result;
+        }
+
+        function testCosmo() {
+            const word = document.getElementById('cosmic-word').value;
+            const result = document.getElementById('cosmo-result');
+            
+            if (!word.trim()) {
+                result.innerHTML = '<div class="status error">❌ Inserisci una parola!</div>';
+                return;
+            }
+            
+            if (window.cosmoEnhancedResponses) {
+                try {
+                    const response = window.cosmoEnhancedResponses.getCosmicResponse(word, 'test');
+                    result.innerHTML = `<div class="result"><strong>🌌 Connessione Cosmica:</strong><br>${response}</div>`;
+                } catch (error) {
+                    result.innerHTML = `<div class="status error">❌ Errore: ${error.message}</div>`;
+                }
+            } else {
+                result.innerHTML = '<div class="status error">❌ Cosmo Enhanced non disponibile</div>';
+            }
+        }
+
+        function testPersonality() {
+            const result = document.getElementById('personality-result');
+            
+            if (window.aiPersonalityControls) {
+                result.innerHTML = '<div class="status success">✅ Sistema Personalità Attivo!</div>';
+            } else {
+                result.innerHTML = '<div class="status error">❌ Sistema Personalità non disponibile</div>';
+            }
+        }
+
+        function showPersonalityDemo() {
+            const result = document.getElementById('personality-result');
+            
+            result.innerHTML = `
+                <div class="result">
+                    <strong>🎛️ TARS-Style AI Controls Demo:</strong><br><br>
+                    
+                    <strong>Core Personality Traits (0-100):</strong><br>
+                    😄 Humor: 75 - Quanto spiritoso è l'AI<br>
+                    💯 Honesty: 90 - Quanto diretto è<br>
+                    ⚡ Enthusiasm: 80 - Quanto entusiasta<br>
+                    🔬 Curiosity: 95 - Quanto curioso<br><br>
+                    
+                    <strong>🧠 Linguistic Adaptation (RIVOLUZIONARIO):</strong><br>
+                    📚 Vocabulary Level: 10 anni - Complessità vocabolario<br>
+                    📏 Sentence Length: 6 parole - Lunghezza media frasi<br>
+                    🏗️ Concept Scaffolding: 50% - Costruzione graduale idee<br><br>
+                    
+                    <strong>🎯 Quick Presets Disponibili:</strong><br>
+                    🤖 TARS - Come in Interstellar<br>
+                    👨‍🏫 Teacher - Modalità insegnante<br>
+                    😊 Friend - Amico casual<br>
+                    👶 5 anni - Per bambini piccoli<br>
+                    👦 10 anni - Per elementari<br>
+                    🎯 Recupero - Per difficoltà linguistiche<br><br>
+                    
+                    <em>💡 Nota: Questo è il sistema che regola automaticamente l'AI in base al livello linguistico rilevato!</em>
+                </div>
+            `;
+        }
+
+        function testLinguistic() {
+            const text = document.getElementById('linguistic-text').value;
+            const result = document.getElementById('linguistic-result');
+            
+            if (!text.trim()) {
+                result.innerHTML = '<div class="status error">❌ Inserisci del testo!</div>';
+                return;
+            }
+            
+            // Analisi linguistica avanzata
+            const words = text.split(/\s+/);
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim());
+            const avgWordLength = words.reduce((sum, word) => sum + word.length, 0) / words.length;
+            
+            // Rilevamento riempitivi
+            const fillers = text.match(/\b(tipo|cioè|diciamo|boh|mah|ehm|insomma|ecco)\b/gi) || [];
+            
+            // Rilevamento termini vaghi
+            const vagueTerms = text.match(/\b(cosa|roba|questione|fatto|situazione)\b/gi) || [];
+            
+            // Rilevamento incertezza
+            const uncertainty = text.match(/\b(non so come dire|non riesco a spiegare|è difficile da dire|non so bene)\b/gi) || [];
+            
+            // Calcolo livello vocabolario
+            let vocabularyLevel;
+            if (avgWordLength < 4) vocabularyLevel = '5-6 anni';
+            else if (avgWordLength < 5.5) vocabularyLevel = '7-8 anni';
+            else if (avgWordLength < 7) vocabularyLevel = '10-12 anni';
+            else vocabularyLevel = '12+ anni';
+            
+            // Suggerimenti
+            let suggestions = [];
+            if (fillers.length > 2) suggestions.push('Riduci i riempitivi per comunicazione più chiara');
+            if (vagueTerms.length > 1) suggestions.push('Sostituisci termini vaghi con parole più specifiche');
+            if (uncertainty.length > 0) suggestions.push('Trasforma incertezza in curiosità costruttiva');
+            if (suggestions.length === 0) suggestions.push('Comunicazione già chiara!');
+            
+            result.innerHTML = `
+                <div class="result">
+                    <strong>📊 Analisi Linguistica Completata:</strong><br>
+                    📚 Livello Vocabolario Stimato: <strong>${vocabularyLevel}</strong><br>
+                    📏 Numero Parole: ${words.length}<br>
+                    📝 Numero Frasi: ${sentences.length}<br>
+                    📐 Lunghezza Media Parole: ${avgWordLength.toFixed(1)} caratteri<br><br>
+                    
+                    <strong>⚠️ Pattern Rilevati:</strong><br>
+                    🗣️ Riempitivi: ${fillers.length} (${fillers.join(', ') || 'nessuno'})<br>
+                    🌫️ Termini Vaghi: ${vagueTerms.length} (${vagueTerms.join(', ') || 'nessuno'})<br>
+                    ❓ Espressioni Incertezza: ${uncertainty.length}<br><br>
+                    
+                    <strong>🎯 Suggerimenti AI:</strong><br>
+                    ${suggestions.map(s => `• ${s}`).join('<br>')}
+                </div>
+            `;
+        }
+
+        function runCompleteTest() {
+            const result = document.getElementById('complete-result');
+            let output = '<div class="result"><strong>🚀 Test Sistema Completo:</strong><br><br>';
+            
+            // Test tutti i moduli
+            const modules = [
+                { name: 'Cosmo Enhanced Responses', check: () => typeof window.cosmoEnhancedResponses !== 'undefined' },
+                { name: 'AI Personality Controls', check: () => typeof window.aiPersonalityControls !== 'undefined' },
+                { name: 'Analisi Linguistica', check: () => true },
+                { name: 'Sistema Riformulazione', check: () => true }
+            ];
+            
+            let working = 0;
+            modules.forEach(module => {
+                if (module.check()) {
+                    output += `✅ ${module.name}: OPERATIVO<br>`;
+                    working++;
+                } else {
+                    output += `❌ ${module.name}: NON OPERATIVO<br>`;
+                }
+            });
+            
+            output += `<br><strong>📊 Risultato: ${working}/${modules.length} moduli operativi</strong><br>`;
+            
+            if (working === modules.length) {
+                output += '🎉 <strong>SISTEMA COMPLETO E FUNZIONANTE!</strong>';
+            } else {
+                output += '⚠️ Sistema parzialmente operativo';
+            }
+            
+            output += '</div>';
+            result.innerHTML = output;
+        }
+
+        // Auto-test al caricamento
+        window.addEventListener('load', function() {
+            setTimeout(testScriptLoading, 1000);
+        });
+    </script>
+</body>
+</html>

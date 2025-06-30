@@ -1,0 +1,138 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2759
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # README: Implementazione del Font Inter per Alta Leggibilit\'e0 sulla Piattaforma "Tabula Rasa"\
+\
+Questo documento delinea la scelta e le modalit\'e0 di implementazione del font **Inter** sulla "Tabula Rasa Educational Platform", con l'obiettivo di garantire un'alta leggibilit\'e0 e migliorare l'esperienza utente, in linea con la missione di contrastare il "Brain Rot Digitale".\
+\
+## 1\\. Il Font Scelto: Inter\
+\
+Analizzando il sito `pianodistudio.ch`, abbiamo identificato il font principale che contribuisce alla sua eccellente leggibilit\'e0: **Inter**.\
+\
+  * **Nome del Font**: Inter\
+  * **Tipo di Font**: Sans-serif\
+\
+### Caratteristiche di Inter per l'Alta Leggibilit\'e0:\
+\
+Inter \'e8 un font moderno progettato specificamente per le interfacce utente e la lettura su schermo, rendendolo ideale per la nostra piattaforma educativa:\
+\
+  * **Ottimizzato per lo Schermo**: \'c8 stato disegnato con attenzione al rendering sui display digitali, garantendo chiarezza anche a dimensioni ridotte.\
+  * **Ampia X-height**: L'altezza delle lettere minuscole (come 'x') \'e8 generosa, il che ne aumenta la leggibilit\'e0, specialmente in blocchi di testo.\
+  * **Glifi Chiari e Non Ambiguo**: Ogni carattere \'e8 distintamente riconoscibile, riducendo la fatica visiva. Ad esempio, la 'I' maiuscola ha piccole grazie per differenziarsi da 'l' (elle minuscola) e '1' (uno).\
+  * **Spaziatura Consistente**: La spaziatura tra le lettere e le parole \'e8 equilibrata, facilitando un flusso di lettura scorrevole.\
+  * **Vasta Gamma di Pesi**: Inter offre numerosi pesi (da Thin a Black) che permettono una flessibile gerarchia tipografica per titoli, sottotitoli e testo del corpo, mantenendo la coerenza stilistica.\
+\
+## 2\\. Reperibilit\'e0 e Licenza\
+\
+Una delle maggiori forze di Inter \'e8 la sua accessibilit\'e0:\
+\
+  * **Disponibilit\'e0**: Inter \'e8 disponibile su [Google Fonts](https://fonts.google.com/specimen/Inter) e pu\'f2 essere scaricato direttamente dal suo [repository GitHub ufficiale](https://github.com/rsms/inter).\
+  * **Licenza**: Inter \'e8 rilasciato sotto la [SIL Open Font License (OFL)](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL), il che significa che \'e8 **completamente gratuito** per uso personale e commerciale, senza alcun costo di licenza.\
+\
+## 3\\. Guida all'Implementazione sulla Piattaforma "Tabula Rasa" (WordPress)\
+\
+Data la struttura WordPress con tema personalizzato (`gabrielebalog-education`), l'implementazione di Inter \'e8 diretta e pu\'f2 avvenire in due modi principali.\
+\
+### Opzione 1: Utilizzo di Google Fonts (Raccomandato per Semplicit\'e0 e Performance)\
+\
+Questo \'e8 il metodo pi\'f9 semplice e spesso offre buone performance, sfruttando l'infrastruttura di Google per la distribuzione dei font.\
+\
+1.  **Enqueued del Font in `functions.php`**:\
+    Aggiungi il seguente codice al file `functions.php` del tuo tema per caricare il font Inter da Google Fonts. Questo assicura che il font sia disponibile per l'intero sito.\
+\
+    ```php\
+    <?php\
+    function gabrielebalog_enqueue_inter_font() \{\
+        // Carica i pesi necessari di Inter (qui da 300 a 900)\
+        wp_enqueue_style( 'google-font-inter', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap', array(), null );\
+    \}\
+    add_action( 'wp_enqueue_scripts', 'gabrielebalog_enqueue_inter_font' );\
+    ?>\
+    ```\
+\
+    *Nota: Per ottimizzare le performance, puoi includere solo i pesi (`wght`) che intendi effettivamente utilizzare (es. `wght@400;700` per normale e grassetto).*\
+\
+2.  **Applicazione del Font in `style.css`**:\
+    Una volta enqueued, applica il font agli elementi HTML desiderati (corpo del testo, titoli, paragrafi) nel file `style.css` del tuo tema.\
+\
+    ```css\
+    /* Stili globali per il corpo del testo */\
+    body \{\
+        font-family: 'Inter', sans-serif;\
+        font-weight: 400; /* Peso normale per il testo del corpo */\
+        line-height: 1.6; /* Ottima altezza di riga per la leggibilit\'e0 */\
+    \}\
+\
+    /* Stili per i titoli */\
+    h1, h2, h3, h4, h5, h6 \{\
+        font-family: 'Inter', sans-serif;\
+        font-weight: 700; /* Peso grassetto per i titoli */\
+    \}\
+\
+    /* Esempio per elementi specifici del tema */\
+    .site-title \{\
+        font-family: 'Inter', sans-serif;\
+        font-weight: 800; /* Extra-bold per il titolo del sito */\
+    \}\
+    ```\
+\
+### Opzione 2: Self-Hosting dei Font Inter (Per Maggiore Controllo)\
+\
+Questa opzione offre il controllo completo sui file del font e pu\'f2 avere benefici marginali sulle performance evitando richieste a server esterni, ma richiede una configurazione iniziale leggermente pi\'f9 complessa.\
+\
+1.  **Download dei File del Font**:\
+    Scarica i file del font Inter (preferibilmente nei formati `.woff2` e `.woff`, ottimizzati per il web) dal [repository GitHub di Inter](https://github.com/rsms/inter/releases) o dalla pagina di [Google Fonts](https://fonts.google.com/specimen/Inter) (cliccando "Download family" e selezionando i formati web).\
+\
+2.  **Caricamento nel Tuo Tema**:\
+    Crea una cartella dedicata all'interno del tuo tema `gabrielebalog-education`, ad esempio `gabrielebalog-education/fonts/inter/`, e carica qui i file `.woff` e `.woff2` scaricati.\
+\
+3.  **Definizione `@font-face` in `style.css`**:\
+    Aggiungi le regole `@font-face` all'inizio del tuo file `style.css` (o in un file CSS separato come `fonts.css` che poi importi in `style.css`). \'c8 necessaria una regola `@font-face` per ogni peso del font che intendi utilizzare.\
+\
+    ```css\
+    @font-face \{\
+        font-family: 'Inter';\
+        font-style: normal;\
+        font-weight: 400; /* Regolare */\
+        font-display: swap; /* Migliora la performance mostrando un fallback finch\'e9 il font non si carica */\
+        src: url('./fonts/inter/Inter-Regular.woff2') format('woff2'), /* Percorso relativo a style.css */\
+             url('./fonts/inter/Inter-Regular.woff') format('woff');\
+    \}\
+\
+    @font-face \{\
+        font-family: 'Inter';\
+        font-style: normal;\
+        font-weight: 700; /* Grassetto */\
+        font-display: swap;\
+        src: url('./fonts/inter/Inter-Bold.woff2') format('woff2'),\
+             url('./fonts/inter/Inter-Bold.woff') format('woff');\
+    \}\
+\
+    /* Aggiungi altre regole @font-face per i pesi necessari */\
+\
+    /* Poi, applica il font come nell'Opzione 1 */\
+    body \{\
+        font-family: 'Inter', sans-serif;\
+        font-weight: 400;\
+        line-height: 1.6;\
+    \}\
+\
+    h1, h2, h3, h4, h5, h6 \{\
+        font-family: 'Inter', sans-serif;\
+        font-weight: 700;\
+    \}\
+    ```\
+\
+Scegliendo Inter, la "Tabula Rasa Educational Platform" non solo adotter\'e0 un font esteticamente gradevole, ma garantir\'e0 anche un'esperienza di lettura superiore, fondamentale per l'efficacia del suo messaggio educativo e la sua missione anti-"Brain Rot".\
+\
+-----\
+\
+**Fonti**\
+\
+  * [Google Fonts: Inter](https://fonts.google.com/specimen/Inter)\
+  * [Inter Font on GitHub](https://github.com/rsms/inter)\
+  * [SIL Open Font License (OFL)](https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL)}

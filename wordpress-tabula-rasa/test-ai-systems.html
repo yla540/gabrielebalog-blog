@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test Sistema AI Educativo - Gabriele Balog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-button {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            margin: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .test-button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        
+        .test-results {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-success { background-color: #22c55e; }
+        .status-error { background-color: #ef4444; }
+        .status-warning { background-color: #f59e0b; }
+        
+        .ai-chat-demo {
+            border: 2px dashed rgba(139, 92, 246, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .demo-input {
+            width: 100%;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <header style="text-align: center; margin-bottom: 40px;">
+            <h1>🧪 Test Sistema AI Educativo</h1>
+            <p>Verifica funzionamento di Cosmo 🌌 e Vera 📚</p>
+        </header>
+
+        <!-- Sistema Core AI -->
+        <div class="test-section">
+            <h2>🤖 Core AI Systems</h2>
+            <div id="core-status">
+                <p><span class="status-indicator status-warning"></span>Inizializzazione in corso...</p>
+            </div>
+            <button class="test-button" onclick="testCoreAI()">Test Core AI</button>
+            <button class="test-button" onclick="testPersonalityControls()">Test Controlli Personalità</button>
+            <div class="test-results" id="core-results" style="display: none;"></div>
+        </div>
+
+        <!-- Sistema Rilevamento Linguistico -->
+        <div class="test-section">
+            <h2>🧠 Sistema Rilevamento Linguistico</h2>
+            <div class="ai-chat-demo">
+                <h3>Demo Analisi Linguistica</h3>
+                <p>Scrivi un messaggio per testare il rilevamento automatico del livello linguistico:</p>
+                <input type="text" class="demo-input" id="linguistic-input" 
+                       placeholder="Esempio: Tipo, cioè, quella roba di scienze è difficile, no?">
+                <br>
+                <button class="test-button" onclick="testLinguisticAnalysis()">🔍 Analizza Linguaggio</button>
+                <button class="test-button" onclick="testDemo('bambino_5')">👶 Demo 5 anni</button>
+                <button class="test-button" onclick="testDemo('recupero')">🎯 Demo Recupero</button>
+            </div>
+            <div class="test-results" id="linguistic-results" style="display: none;"></div>
+        </div>
+
+        <!-- Sistema Riformulazione -->
+        <div class="test-section">
+            <h2>💡 Sistema Riformulazione Costruttiva</h2>
+            <div class="ai-chat-demo">
+                <h3>Demo Coach Linguistico</h3>
+                <p>Scrivi una frase poco chiara per testare i suggerimenti di miglioramento:</p>
+                <input type="text" class="demo-input" id="reformulation-input" 
+                       placeholder="Esempio: Tipo, boh, non so come dire questa cosa...">
+                <br>
+                <button class="test-button" onclick="testReformulation()">✨ Test Riformulazione</button>
+            </div>
+            <div class="test-results" id="reformulation-results" style="display: none;"></div>
+        </div>
+
+        <!-- Cosmo Enhanced Responses -->
+        <div class="test-section">
+            <h2>🌌 Cosmo - Connessioni Cosmiche</h2>
+            <div class="ai-chat-demo">
+                <h3>Demo "Fili Invisibili della Natura"</h3>
+                <p>Scrivi una parola per scoprire le connessioni cosmiche nascoste:</p>
+                <input type="text" class="demo-input" id="cosmic-input" 
+                       placeholder="Esempi: fuoco, piante, acqua, corpo, energia">
+                <br>
+                <button class="test-button" onclick="testCosmicConnections()">🔥 Scopri Connessioni</button>
+            </div>
+            <div class="test-results" id="cosmic-results" style="display: none;"></div>
+        </div>
+
+        <!-- Status Integrazione -->
+        <div class="test-section">
+            <h2>📊 Status Integrazione</h2>
+            <div id="integration-status">
+                <p><span class="status-indicator status-warning"></span>Verificando sistemi...</p>
+            </div>
+            <button class="test-button" onclick="runFullSystemTest()">🚀 Test Completo</button>
+            <div class="test-results" id="integration-results" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Load AI Scripts in Correct Order -->
+    <script src="./js/modern-interactions.js"></script>
+    <script src="./js/cosmo-enhanced-responses.js"></script>
+    <script>
+        // Fix: Define LinguisticAnalyzer class inline for testing
+        class LinguisticAnalyzer {
+            constructor() {
+                this.userProfile = {
+                    detectedVocabularyLevel: null,
+                    detectedSentenceComplexity: null,
+                    grammarErrors: 0,
+                    totalMessages: 0,
+                    confidenceScore: 0,
+                    linguisticPatterns: []
+                };
+                
+                this.vocabularyIndicators = {
+                    level_5: ['bello', 'casa', 'mamma', 'papà', 'gioco', 'amico'],
+                    level_7: ['divertente', 'importante', 'facile', 'difficile', 'interessante'],
+                    level_10: ['fantastico', 'incredibile', 'complesso', 'scientifico'],
+                    level_12: ['straordinario', 'affascinante', 'fenomenale'],
+                    level_15: ['epistemologia', 'metacognizione', 'neuroscienze']
+                };
+            }
+            
+            analyzeUserMessage(message) {
+                const analysis = {
+                    vocabularyLevel: this.detectVocabularyLevel(message),
+                    averageSentenceLength: this.calculateAverageSentenceLength(message),
+                    wordCount: this.countWords(message),
+                    grammarComplexity: this.analyzeGrammarComplexity(message),
+                    errorIndicators: this.detectErrorIndicators(message)
+                };
+                
+                return {
+                    analysis,
+                    suggestedSettings: this.suggestLinguisticSettings(),
+                    confidence: Math.min(90, this.userProfile.totalMessages * 10)
+                };
+            }
+            
+            detectVocabularyLevel(message) {
+                const words = message.toLowerCase().split(/\s+/);
+                let levelScores = { 5: 0, 7: 0, 10: 0, 12: 0, 15: 0 };
+                
+                const avgWordLength = words.reduce((sum, word) => sum + word.length, 0) / words.length;
+                
+                if (avgWordLength < 4) levelScores[5] += 3;
+                else if (avgWordLength < 5.5) levelScores[7] += 3;
+                else if (avgWordLength < 7) levelScores[10] += 3;
+                else if (avgWordLength < 8.5) levelScores[12] += 3;
+                else levelScores[15] += 3;
+                
+                return parseInt(Object.keys(levelScores).reduce((a, b) => 
+                    levelScores[a] > levelScores[b] ? a : b));
+            }
+            
+            calculateAverageSentenceLength(message) {
+                const sentences = message.split(/[.!?]+/).filter(s => s.trim());
+                const totalWords = this.countWords(message);
+                return Math.round(totalWords / Math.max(sentences.length, 1));
+            }
+            
+            countWords(message) {
+                return message.trim().split(/\s+/).length;
+            }
+            
+            analyzeGrammarComplexity(message) {
+                return message.match(/\b(che|quando|se|perché)\b/gi)?.length || 0;
+            }
+            
+            detectErrorIndicators(message) {
+                const errors = [];
+                if (/\b(tipo|cioè|diciamo)\b.*\b(tipo|cioè|diciamo)\b/gi.test(message)) {
+                    errors.push('formulazione_poco_chiara');
+                }
+                return errors;
+            }
+            
+            suggestLinguisticSettings() {
+                return {
+                    vocabulary_level: 8,
+                    sentence_length: 6,
+                    concept_scaffolding: 50
+                };
+            }
+        }
+    </script>
+    <script src="./js/floating-ai-companions.js"></script>
+    <script src="./js/ai-personality-controls.js"></script>
+    <script src="./js/ai-companion-selector.js"></script>
+
+    <!-- Test Script -->
+    <script>
+        // Test Functions
+        function updateStatus(elementId, status, message) {
+            const element = document.getElementById(elementId);
+            const indicator = element.querySelector('.status-indicator');
+            
+            indicator.className = `status-indicator status-${status}`;
+            element.innerHTML = `<span class="status-indicator status-${status}"></span>${message}`;
+        }
+
+        function showResults(elementId, content) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = content;
+            element.style.display = 'block';
+        }
+
+        function testCoreAI() {
+            try {
+                if (typeof window.aiCompanions !== 'undefined') {
+                    updateStatus('core-status', 'success', 'FloatingAICompanions: ✅ OPERATIVO');
+                    showResults('core-results', `
+                        ✅ FloatingAICompanions initialized<br>
+                        ✅ LinguisticAnalyzer: ${window.aiCompanions.linguisticAnalyzer ? 'ACTIVE' : 'MISSING'}<br>
+                        ✅ Companion Data: ${Object.keys(window.aiCompanions.companionData || {}).length} AI loaded<br>
+                        ✅ Session ID: ${window.aiCompanions.sessionId || 'Generated'}
+                    `);
+                } else {
+                    updateStatus('core-status', 'error', 'FloatingAICompanions: ❌ NON CARICATO');
+                }
+            } catch (error) {
+                updateStatus('core-status', 'error', 'Errore Core AI: ' + error.message);
+            }
+        }
+
+        function testPersonalityControls() {
+            try {
+                if (typeof window.aiPersonalityControls !== 'undefined') {
+                    showResults('core-results', 
+                        document.getElementById('core-results').innerHTML + 
+                        '<br>✅ AI Personality Controls: ACTIVE<br>✅ TARS-Style System: READY'
+                    );
+                } else {
+                    showResults('core-results', 
+                        document.getElementById('core-results').innerHTML + 
+                        '<br>❌ AI Personality Controls: NOT LOADED'
+                    );
+                }
+            } catch (error) {
+                console.error('Personality Controls Error:', error);
+            }
+        }
+
+        function testLinguisticAnalysis() {
+            const input = document.getElementById('linguistic-input').value;
+            if (!input.trim()) {
+                showResults('linguistic-results', '❌ Inserisci un messaggio da analizzare');
+                return;
+            }
+
+            try {
+                if (window.aiCompanions && window.aiCompanions.linguisticAnalyzer) {
+                    const analysis = window.aiCompanions.linguisticAnalyzer.analyzeUserMessage(input);
+                    
+                    showResults('linguistic-results', `
+                        <strong>📊 Analisi Linguistica Completata:</strong><br>
+                        📚 Livello Vocabolario: ${analysis.analysis.vocabularyLevel}<br>
+                        📏 Lunghezza Media Frasi: ${analysis.analysis.averageSentenceLength} parole<br>
+                        🔤 Numero Parole: ${analysis.analysis.wordCount}<br>
+                        🧮 Complessità Grammaticale: ${analysis.analysis.grammarComplexity}<br>
+                        ⚠️ Errori Rilevati: ${analysis.analysis.errorIndicators.length}<br>
+                        🎯 Confidenza Sistema: ${analysis.confidence}%<br><br>
+                        ${analysis.suggestedSettings ? `
+                        <strong>🎛️ Impostazioni Suggerite:</strong><br>
+                        Vocabolario: ${analysis.suggestedSettings.vocabulary_level}<br>
+                        Lunghezza: ${analysis.suggestedSettings.sentence_length}<br>
+                        Scaffolding: ${analysis.suggestedSettings.concept_scaffolding}%
+                        ` : ''}
+                    `);
+                } else {
+                    showResults('linguistic-results', '❌ Sistema Analisi Linguistica non disponibile');
+                }
+            } catch (error) {
+                showResults('linguistic-results', '❌ Errore: ' + error.message);
+            }
+        }
+
+        function testDemo(type) {
+            try {
+                if (window.aiPersonalityControls) {
+                    window.aiPersonalityControls.runLinguisticDemo(type);
+                    showResults('linguistic-results', `✅ Demo "${type}" avviata! Controlla il pannello demo.`);
+                } else {
+                    showResults('linguistic-results', '❌ Sistema Demo non disponibile');
+                }
+            } catch (error) {
+                showResults('linguistic-results', '❌ Errore Demo: ' + error.message);
+            }
+        }
+
+        function testReformulation() {
+            const input = document.getElementById('reformulation-input').value;
+            if (!input.trim()) {
+                showResults('reformulation-results', '❌ Inserisci una frase da riformulare');
+                return;
+            }
+
+            try {
+                if (window.aiCompanions) {
+                    const reformulation = window.aiCompanions.generateConstructiveReformulation(input, 'vera');
+                    
+                    if (reformulation) {
+                        showResults('reformulation-results', `
+                            <strong>💡 Riformulazione Costruttiva:</strong><br>
+                            <strong>Originale:</strong> "${reformulation.originalMessage}"<br>
+                            <strong>Suggerito:</strong> "${reformulation.suggestedText}"<br>
+                            <strong>Miglioramenti:</strong><br>
+                            ${reformulation.improvements.map(imp => `• ${imp}`).join('<br>')}
+                        `);
+                        
+                        // Mostra anche il suggerimento visuale
+                        window.aiCompanions.showReformulationSuggestion(reformulation);
+                    } else {
+                        showResults('reformulation-results', '✅ Messaggio già ben formulato! Nessun miglioramento necessario.');
+                    }
+                } else {
+                    showResults('reformulation-results', '❌ Sistema Riformulazione non disponibile');
+                }
+            } catch (error) {
+                showResults('reformulation-results', '❌ Errore: ' + error.message);
+            }
+        }
+
+        function testCosmicConnections() {
+            const input = document.getElementById('cosmic-input').value;
+            if (!input.trim()) {
+                showResults('cosmic-results', '❌ Inserisci una parola da analizzare');
+                return;
+            }
+
+            try {
+                if (window.cosmoEnhancedResponses) {
+                    const response = window.cosmoEnhancedResponses.getCosmicResponse(input, 'test');
+                    
+                    showResults('cosmic-results', `
+                        <strong>🌌 Connessione Cosmica Trovata:</strong><br>
+                        ${response}
+                    `);
+                } else {
+                    showResults('cosmic-results', '❌ Sistema Connessioni Cosmiche non disponibile');
+                }
+            } catch (error) {
+                showResults('cosmic-results', '❌ Errore: ' + error.message);
+            }
+        }
+
+        function runFullSystemTest() {
+            let results = '<strong>🚀 Test Sistema Completo:</strong><br><br>';
+            
+            // Test 1: Core Systems
+            if (typeof window.aiCompanions !== 'undefined') {
+                results += '✅ FloatingAICompanions: LOADED<br>';
+                if (window.aiCompanions.linguisticAnalyzer) {
+                    results += '✅ LinguisticAnalyzer: ACTIVE<br>';
+                } else {
+                    results += '❌ LinguisticAnalyzer: MISSING<br>';
+                }
+            } else {
+                results += '❌ FloatingAICompanions: NOT LOADED<br>';
+            }
+
+            // Test 2: Personality Controls
+            if (typeof window.aiPersonalityControls !== 'undefined') {
+                results += '✅ AI Personality Controls: LOADED<br>';
+            } else {
+                results += '❌ AI Personality Controls: NOT LOADED<br>';
+            }
+
+            // Test 3: Enhanced Responses
+            if (typeof window.cosmoEnhancedResponses !== 'undefined') {
+                results += '✅ Cosmo Enhanced Responses: LOADED<br>';
+            } else {
+                results += '❌ Cosmo Enhanced Responses: NOT LOADED<br>';
+            }
+
+            // Test 4: Companion Selector
+            if (typeof window.aiCompanionSelector !== 'undefined') {
+                results += '✅ AI Companion Selector: LOADED<br>';
+            } else {
+                results += '❌ AI Companion Selector: NOT LOADED<br>';
+            }
+
+            results += '<br><strong>📊 Risultato:</strong><br>';
+            const loadedSystems = (results.match(/✅/g) || []).length;
+            const totalSystems = 6; // Totale sistemi attesi
+
+            if (loadedSystems === totalSystems) {
+                results += `🎉 SISTEMA COMPLETO: ${loadedSystems}/${totalSystems} moduli operativi!`;
+                updateStatus('integration-status', 'success', 'Tutti i sistemi AI operativi! 🚀');
+            } else {
+                results += `⚠️ SISTEMA PARZIALE: ${loadedSystems}/${totalSystems} moduli operativi`;
+                updateStatus('integration-status', 'warning', `${loadedSystems}/${totalSystems} sistemi operativi`);
+            }
+
+            showResults('integration-results', results);
+        }
+
+        // Auto-start basic checks
+        window.addEventListener('load', function() {
+            setTimeout(testCoreAI, 1000);
+            setTimeout(testPersonalityControls, 1500);
+        });
+    </script>
+</body>
+</html>

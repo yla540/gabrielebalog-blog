@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 TARES - Your Educational AI Companion</title>
+    <meta name="description" content="Meet TARES - Your intelligent educational companion that adapts to your learning style and guides you through gabrielebalog.com">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(ellipse at center, #0a0a0a 0%, #000000 100%);
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .cosmic-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #ffffff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #ffffff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: cosmic-drift 60s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes cosmic-drift {
+            0% { transform: translateX(0px); }
+            100% { transform: translateX(-200px); }
+        }
+
+        /* Central TARES Interface */
+        .tares-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 100;
+            animation: tares-entrance 2s ease-out;
+        }
+
+        @keyframes tares-entrance {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .tares-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            animation: avatar-pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tares-avatar:hover {
+            transform: scale(1.1);
+            animation: avatar-wiggle 0.5s ease-in-out;
+        }
+
+        .tares-avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            background: #ff4444;
+            border-radius: 50%;
+            border: 2px solid white;
+            opacity: 0;
+            animation: notification-pulse 2s infinite;
+        }
+
+        .tares-avatar.has-notification::before {
+            opacity: 1;
+        }
+
+        @keyframes avatar-wiggle {
+            0%, 100% { transform: rotate(0deg) scale(1.1); }
+            25% { transform: rotate(-5deg) scale(1.1); }
+            75% { transform: rotate(5deg) scale(1.1); }
+        }
+
+        @keyframes notification-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        @keyframes avatar-pulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(0, 255, 136, 0.4);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 50px rgba(0, 255, 136, 0.6);
+            }
+        }
+
+        .tares-greeting {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #cccccc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tares-subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        /* Chat Interface */
+        .chat-interface {
+            background: rgba(26, 26, 26, 0.9);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .conversation-area {
+            min-height: 200px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+        .message {
+            margin: 15px 0;
+            padding: 15px 20px;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: message-appear 0.5s ease-out;
+        }
+
+        @keyframes message-appear {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.tares {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #1a1a1a;
+            margin-left: 0;
+            margin-right: auto;
+        }
+
+        .message.user {
+            background: #2a2a2a;
+            color: #ffffff;
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #ffffff;
+            padding: 15px 20px;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: #00ff88;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            color: #1a1a1a;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .quick-action {
+            background: rgba(42, 42, 42, 0.8);
+            border: 1px solid #444;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .quick-action:hover {
+            background: #00ff88;
+            color: #1a1a1a;
+            border-color: #00ff88;
+        }
+
+        /* Navigation Options */
+        .navigation-options {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .navigation-options:hover {
+            opacity: 1;
+        }
+
+        .nav-option {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid #333;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-option:hover {
+            background: #333;
+            border-color: #00ff88;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: none;
+            margin: 15px 0;
+            padding: 15px 20px;
+            background: #333;
+            border-radius: 15px;
+            max-width: 80px;
+            align-items: center;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: typing-bounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing-bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .tares-greeting {
+                font-size: 2rem;
+            }
+            
+            .tares-subtitle {
+                font-size: 1rem;
+            }
+            
+            .chat-interface {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            .tares-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .system-loading {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #00ff88;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            margin-left: 5px;
+            animation: status-pulse 2s infinite;
+        }
+
+        @keyframes status-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-background"></div>
+    
+    <div class="system-loading">
+        🤖 TARES Gateway Active <span class="status-dot"></span>
+    </div>
+
+    <div class="tares-container">
+        <div class="tares-avatar">
+            🤖
+        </div>
+        
+        <h1 class="tares-greeting">Ciao! Sono TARES</h1>
+        <p class="tares-subtitle">
+            Il tuo compagno AI educativo intelligente. Sono qui per guidarti attraverso le risorse di Gabriele Balog, 
+            aiutarti nell'apprendimento e adattarmi al tuo stile comunicativo.
+        </p>
+
+        <div class="chat-interface">
+            <div class="conversation-area" id="conversation">
+                <div class="message tares">
+                    👋 Benvenuto! Sono TARES, il sistema AI educativo di gabrielebalog.com. 
+                    Posso aiutarti a:
+                    <br><br>
+                    🎯 Navigare tra metodologie educative innovative<br>
+                    🧠 Scoprire strumenti per combattere il brain rot<br>
+                    📚 Esplorare contenuti adattati al tuo livello<br>
+                    🌌 Trovare connessioni cosmiche nel sapere
+                    <br><br>
+                    Cosa ti incuriosisce di più?
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typing">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" class="chat-input" id="chatInput" 
+                       placeholder="Scrivi qui la tua domanda o curiosità...">
+                <button class="send-button" id="sendButton">➤</button>
+            </div>
+
+            <div class="quick-actions">
+                <div class="quick-action" onclick="quickMessage('Aiutami a combattere il brain rot')">
+                    🧠 Brain Rot
+                </div>
+                <div class="quick-action" onclick="quickMessage('Metodologie educative innovative')">
+                    🎯 Metodologie
+                </div>
+                <div class="quick-action" onclick="quickMessage('Strumenti per studenti')">
+                    🛠️ Strumenti
+                </div>
+                <div class="quick-action" onclick="quickMessage('Accompagnami nel sito')">
+                    🚀 Esplora Sito
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation-options">
+        <a href="#" class="nav-option" onclick="goToTraditionalSite()">
+            🌐 Sito Tradizionale
+        </a>
+        <a href="#" class="nav-option" onclick="showAboutTARES()">
+            ℹ️ About TARES
+        </a>
+        <a href="#" class="nav-option" onclick="togglePersonalityControls()">
+            ⚙️ Personalizza
+        </a>
+    </div>
+
+    <script>
+        class TARESGateway {
+            constructor() {
+                this.conversationHistory = [];
+                this.userProfile = this.loadUserProfile();
+                this.currentContext = 'welcome';
+                this.isTyping = false;
+                this.personalityTraits = {
+                    enthusiasm: 85,
+                    helpfulness: 95,
+                    curiosity: 80,
+                    patience: 90
+                };
+                this.emotionalState = 'friendly';
+                this.lastInteraction = null;
+                this.idleTimer = null;
+                
+                this.responses = {
+                    welcome: [
+                        "Perfetto! Parliamo di come liberare la mente dal brain rot. Ti interessa più l'aspetto scientifico o pratico?",
+                        "Ottima scelta! Le metodologie di Gabriele sono davvero innovative. Preferisci quelle per studenti o insegnanti?",
+                        "Fantastico! Gli strumenti di gabrielebalog.com sono molto potenti. Che tipo di difficoltà stai affrontando?",
+                        "Sarò la tua guida personale! Iniziamo dall'Osservatorio Brain Rot o preferisci le Metodologie Innovative?"
+                    ],
+                    
+                    brainrot: [
+                        "🧠 Il brain rot è una sfida seria! Gabriele ha sviluppato strategie basate su neuroscienze cognitive. Vuoi iniziare dai meccanismi del cervello o dalle soluzioni pratiche?",
+                        "Interessante! Il brain rot colpisce soprattutto attenzione e memoria di lavoro. Ti piacerebbe esplorare gli strumenti diagnostici o le tecniche di recupero?",
+                        "Ottima domanda! Gabriele distingue tra brain rot acuto e cronico. Qual è la tua situazione? Difficoltà recenti o di lunga data?"
+                    ],
+                    
+                    methodology: [
+                        "🎯 Le metodologie di Gabriele integrano neuroscienze e pedagogia attiva! Ti interessano più quelle per l'attenzione, la memoria o la motivazione?",
+                        "Perfetto! Gabriele ha sviluppato approcci rivoluzionari. Lavori con bambini, adolescenti o adulti?",
+                        "Eccellente scelta! Le metodologie spaziano da micro-learning a gamification neuroeducativa. Da dove vuoi iniziare?"
+                    ],
+                    
+                    tools: [
+                        "🛠️ Gli strumenti sono divisi in diagnostici e terapeutici. Hai bisogno di valutare una situazione o di intervenire?",
+                        "Fantastico! Ci sono toolkit per studenti, insegnanti e genitori. Qual è il tuo ruolo?",
+                        "Ottima scelta! I tools vanno da app cognitive a protocolli didattici. Preferisci tecnologia o approcci tradizionali?"
+                    ],
+                    
+                    explore: [
+                        "🚀 Sarò la tua guida personale! Iniziamo dall'area che ti incuriosisce di più:",
+                        "Perfetto! Ti porterò attraverso le 5 sezioni principali. Vuoi un tour completo o hai già qualcosa in mente?",
+                        "Ottimo! Posso adattare l'esplorazione al tuo livello. Sei nuovo all'argomento o hai già esperienza?"
+                    ],
+                    
+                    cosmic: [
+                        "🌌 Ogni concetto educativo è collegato all'universo del sapere! La neuroplasticità riflette l'evoluzione cosmica, la memoria è come la formazione stellare...",
+                        "Affascinante! L'apprendimento segue le stesse leggi dell'emergenza cosmica. Dal caos nasce l'ordine, dall'informazione la conoscenza...",
+                        "Bellissima connessione! Il cervello è un microcosmo che rispecchia l'organizzazione universale. Ogni neurone è come una stella nella galassia mentale..."
+                    ]
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                this.bindEvents();
+                this.startPersonalityBehaviors();
+                this.initializeIdleDetection();
+                
+                // Simulazione caricamento graduale con personalità
+                setTimeout(() => {
+                    this.showTyping();
+                    setTimeout(() => {
+                        this.hideTyping();
+                        this.addMessage('tares', this.getPersonalizedGreeting());
+                        this.showAvatarNotification();
+                    }, 2000);
+                }, 3000);
+            }
+            
+            getPersonalizedGreeting() {
+                const greetings = [
+                    'Sistema di calibrazione intelligente attivato! 🎯 Come posso aiutarti oggi?',
+                    'Ciao! Sono TARES e sono qui per accompagnarti nell\'apprendimento! ✨',
+                    'Benvenuto/a! Ho appena finito di prepararmi per te. Cosa ti incuriosisce? 🤔',
+                    'Eccoci! TARES è pronto per una nuova avventura educativa insieme! 🚀'
+                ];
+                return greetings[Math.floor(Math.random() * greetings.length)];
+            }
+            
+            startPersonalityBehaviors() {
+                // Avatar behaviors che simulano vita
+                setInterval(() => {
+                    this.randomAvatarAnimation();
+                }, 8000 + Math.random() * 5000);
+                
+                // Messaggi spontanei occasionali
+                setInterval(() => {
+                    if (this.shouldShowSpontaneousMessage()) {
+                        this.showSpontaneousMessage();
+                    }
+                }, 30000);
+            }
+            
+            randomAvatarAnimation() {
+                const avatar = document.querySelector('.tares-avatar');
+                const animations = ['avatar-wiggle', 'avatar-pulse'];
+                const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+                
+                avatar.style.animation = `${randomAnimation} 0.8s ease-in-out`;
+                setTimeout(() => {
+                    avatar.style.animation = 'avatar-pulse 3s ease-in-out infinite';
+                }, 800);
+            }
+            
+            shouldShowSpontaneousMessage() {
+                const timeSinceLastInteraction = Date.now() - (this.lastInteraction || Date.now());
+                return timeSinceLastInteraction > 60000 && this.conversationHistory.length > 0;
+            }
+            
+            showSpontaneousMessage() {
+                const messages = [
+                    "💭 Sto pensando... hai altre curiosità da esplorare?",
+                    "🌟 Ricorda: ogni domanda è un passo verso la conoscenza!",
+                    "🎯 Se ti serve aiuto, sono sempre qui per te!",
+                    "🤔 Cosa ti piacerebbe scoprire nel mondo dell'educazione?"
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                this.showTyping();
+                
+                setTimeout(() => {
+                    this.hideTyping();
+                    this.addMessage('tares', randomMessage);
+                }, 1500);
+            }
+            
+            initializeIdleDetection() {
+                const resetIdleTimer = () => {
+                    clearTimeout(this.idleTimer);
+                    this.idleTimer = setTimeout(() => {
+                        this.handleIdleUser();
+                    }, 120000); // 2 minuti di inattività
+                };
+                
+                ['mousedown', 'mousemove', 'keypress', 'scroll', 'touchstart'].forEach(event => {
+                    document.addEventListener(event, resetIdleTimer, true);
+                });
+                
+                resetIdleTimer();
+            }
+            
+            handleIdleUser() {
+                this.showAvatarNotification();
+                this.showTyping();
+                
+                setTimeout(() => {
+                    this.hideTyping();
+                    this.addMessage('tares', "🌙 Sei ancora lì? Se vuoi, posso mostrarti qualcosa di interessante mentre rifletti!");
+                }, 2000);
+            }
+            
+            showAvatarNotification() {
+                const avatar = document.querySelector('.tares-avatar');
+                avatar.classList.add('has-notification');
+                
+                setTimeout(() => {
+                    avatar.classList.remove('has-notification');
+                }, 5000);
+            }
+            
+            bindEvents() {
+                const input = document.getElementById('chatInput');
+                const sendBtn = document.getElementById('sendButton');
+                
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.sendMessage();
+                    }
+                });
+                
+                sendBtn.addEventListener('click', () => {
+                    this.sendMessage();
+                });
+            }
+            
+            sendMessage() {
+                const input = document.getElementById('chatInput');
+                const message = input.value.trim();
+                
+                if (message === '') return;
+                
+                this.addMessage('user', message);
+                input.value = '';
+                
+                // Analisi del messaggio per risposta intelligente
+                this.processUserMessage(message);
+            }
+            
+            processUserMessage(message) {
+                this.showTyping();
+                
+                // Simula thinking time
+                setTimeout(() => {
+                    this.hideTyping();
+                    
+                    const response = this.generateIntelligentResponse(message);
+                    this.addMessage('tares', response);
+                    
+                    // Suggerisce azione successiva
+                    setTimeout(() => {
+                        this.suggestNextAction(message);
+                    }, 2000);
+                    
+                }, 1500 + Math.random() * 1000);
+            }
+            
+            generateIntelligentResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                if (lowerMessage.includes('brain rot') || lowerMessage.includes('cervello')) {
+                    return this.getRandomResponse('brainrot');
+                } else if (lowerMessage.includes('metod') || lowerMessage.includes('insegna')) {
+                    return this.getRandomResponse('methodology');
+                } else if (lowerMessage.includes('strument') || lowerMessage.includes('tool')) {
+                    return this.getRandomResponse('tools');
+                } else if (lowerMessage.includes('sito') || lowerMessage.includes('esplor') || lowerMessage.includes('guid')) {
+                    return this.getRandomResponse('explore');
+                } else if (this.containsCosmicKeywords(lowerMessage)) {
+                    return this.getRandomResponse('cosmic');
+                } else {
+                    // Risposta adattiva generica
+                    return `Interessante! "${message}" mi fa pensare alle connessioni tra neuroscienze ed educazione. Vuoi che esploriamo questo aspetto nell'Osservatorio di Gabriele?`;
+                }
+            }
+            
+            containsCosmicKeywords(message) {
+                const cosmicWords = ['universo', 'stelle', 'cosmic', 'natura', 'connession', 'fili', 'energia', 'tutto'];
+                return cosmicWords.some(word => message.includes(word));
+            }
+            
+            getRandomResponse(category) {
+                const responses = this.responses[category] || this.responses.welcome;
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            suggestNextAction(userMessage) {
+                const suggestions = [
+                    "🎯 Vuoi che ti mostri la sezione più adatta?",
+                    "📚 Posso guidarti ai contenuti specifici!",
+                    "🌐 Ti porto direttamente alle risorse?",
+                    "💡 Hai altre curiosità da esplorare?"
+                ];
+                
+                const suggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
+                this.addMessage('tares', suggestion);
+            }
+            
+            addMessage(sender, text) {
+                const conversation = document.getElementById('conversation');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}`;
+                messageDiv.innerHTML = text;
+                
+                conversation.appendChild(messageDiv);
+                conversation.scrollTop = conversation.scrollHeight;
+            }
+            
+            showTyping() {
+                document.getElementById('typing').style.display = 'flex';
+                this.isTyping = true;
+            }
+            
+            hideTyping() {
+                document.getElementById('typing').style.display = 'none';
+                this.isTyping = false;
+            }
+            
+            loadUserProfile() {
+                return {
+                    calibrated: false,
+                    preferences: {},
+                    level: 'unknown',
+                    interests: []
+                };
+            }
+        }
+        
+        // Quick Actions Functions
+        function quickMessage(message) {
+            const input = document.getElementById('chatInput');
+            input.value = message;
+            gateway.sendMessage();
+        }
+        
+        function goToTraditionalSite() {
+            if (confirm('Vuoi passare al sito web tradizionale di gabrielebalog.com?')) {
+                // Qui implementeremo il redirect intelligente
+                alert('🌐 Redirect al sito tradizionale in arrivo...');
+                // window.location.href = 'https://gabrielebalog.com';
+            }
+        }
+        
+        function showAboutTARES() {
+            gateway.addMessage('tares', 
+                `ℹ️ <strong>Sobre TARES</strong><br><br>
+                Sono un sistema AI educativo rivoluzionario che:<br>
+                🧠 Adatta il linguaggio al tuo livello<br>
+                💡 Migliora la tua comunicazione<br>
+                🌌 Trova connessioni cosmiche nel sapere<br>
+                🎯 Ti guida nell'apprendimento personalizzato<br><br>
+                Sono l'evoluzione di Cosmo e Vera, ora unificati in un'unica intelligenza!`
+            );
+        }
+        
+        function togglePersonalityControls() {
+            gateway.addMessage('tares', 
+                `⚙️ <strong>Controlli Personalità</strong><br><br>
+                Puoi personalizzare:<br>
+                • Livello di formalità (0-100)<br>
+                • Complessità vocabolario (3-15 anni)<br>
+                • Curiosità cosmica (0-100)<br>
+                • Supporto educativo (0-100)<br><br>
+                Preferisci configurazione automatica o manuale?`
+            );
+        }
+        
+        // Initialize TARES Gateway
+        let gateway;
+        document.addEventListener('DOMContentLoaded', () => {
+            gateway = new TARESGateway();
+        });
+    </script>
+</body>
+</html>
