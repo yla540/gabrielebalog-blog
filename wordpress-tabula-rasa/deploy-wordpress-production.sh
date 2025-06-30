@@ -1,19 +1,21 @@
 #!/bin/bash
 
-# WordPress Production Deployment Script
-# Gabriele Balog Educational Platform - WordPress Tabula Rasa
-# Automates complete WordPress setup with custom theme and content
+# TARES WordPress Production Deployment Script
+# Revolutionary AI-First Educational Platform - WordPress + TARES Integration
+# Automates complete TARES ecosystem deployment with WordPress backend
 
 set -e  # Exit on any error
 
 # Configuration
-SITE_NAME="Gabriele Balog Education"
+SITE_NAME="TARES - Tactical Adaptive Reasoning and Educational Support"
 SITE_URL="gabrielebalog.com"
 ADMIN_USER="gabriele"
 ADMIN_EMAIL="gabriele@gabrielebalog.com"
 DB_NAME="gabrielebalog_wp"
 DB_USER="gabrielebalog_user"
 THEME_NAME="gabrielebalog-education"
+TARES_GATEWAY_ENABLED="true"
+CLAUDE_ARTIFACTS_ENABLED="true"
 
 # Colors for output
 RED='\033[0;31m'
@@ -134,8 +136,19 @@ install_custom_theme() {
     # Create theme directory
     mkdir -p $THEME_DIR
     
-    # Copy theme files
+    # Copy TARES ecosystem files
     cp -r /Users/gabriele/Blog/wordpress-tabula-rasa/* $THEME_DIR/
+    
+    # Ensure TARES directories exist
+    mkdir -p $THEME_DIR/js/tares
+    mkdir -p $THEME_DIR/artifacts/core
+    mkdir -p $THEME_DIR/artifacts/templates/flashcards
+    mkdir -p $THEME_DIR/artifacts/templates/writing-editor
+    mkdir -p $THEME_DIR/artifacts/dashboard
+    
+    # Copy TARES core files
+    cp /Users/gabriele/Blog/wordpress-tabula-rasa/js/tares-* $THEME_DIR/js/ 2>/dev/null || true
+    cp -r /Users/gabriele/Blog/wordpress-tabula-rasa/artifacts/* $THEME_DIR/artifacts/ 2>/dev/null || true
     
     # Ensure proper permissions
     chmod -R 755 $THEME_DIR

@@ -1,10 +1,34 @@
 <?php
 /**
- * Main Template File - Gabriele Balog WordPress Theme
- * Homepage and Blog Index
+ * TARES AI-First Educational Platform - Main Template
+ * Revolutionary AI Gateway Experience with WordPress fallback
+ * Tactical Adaptive Reasoning and Educational Support
  */
 
-get_header(); ?>
+// Check if TARES Gateway mode is enabled
+$tares_gateway_enabled = get_option('tares_gateway_enabled', true);
+$user_agent = $_SERVER['HTTP_USER_AGENT'] ?? '';
+$is_bot = preg_match('/bot|crawler|spider|crawling/i', $user_agent);
+
+// Redirect to TARES Gateway for human users (not bots for SEO)
+if ($tares_gateway_enabled && !$is_bot && !is_admin() && !is_user_logged_in()) {
+    $gateway_path = get_template_directory() . '/tares-gateway.html';
+    if (file_exists($gateway_path)) {
+        $gateway_url = get_template_directory_uri() . '/tares-gateway.html';
+        wp_redirect($gateway_url);
+        exit;
+    }
+}
+
+get_header(); 
+
+// Add TARES notification for traditional users
+if ($tares_gateway_enabled) {
+    echo '<div style="background: linear-gradient(135deg, #0a0a0a, #1a1a1a); color: #00ff88; padding: 15px; text-align: center; border-bottom: 1px solid #00ff88;">';
+    echo '<p>🚀 <strong>New!</strong> Experience our revolutionary <a href="' . get_template_directory_uri() . '/tares-gateway.html" style="color: #00ff88; text-decoration: underline;">TARES AI Gateway</a> - The future of AI-first education!</p>';
+    echo '</div>';
+}
+?>
 
 <main class="main-content">
     <?php if (is_home() && !is_paged()) : ?>
